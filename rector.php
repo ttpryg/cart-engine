@@ -15,6 +15,5 @@ return RectorConfig::configure()
         SetList::CODE_QUALITY,
         SetList::DEAD_CODE,
         SetList::TYPE_DECLARATION,
-        SetList::NAMING,
         SetList::NAMED_ARGS,
     ]);
