@@ -4,7 +4,7 @@
 
 ## 🌟 Key Features
 
-- **Framework Agnostic**: Compatible with any PHP 8.1+ project (Vanilla PHP, Slim, Laravel, Symfony, CodeIgniter).
+- **Framework Agnostic**: Compatible with any PHP 8.2+ project (Vanilla PHP, Slim, Laravel, Symfony, CodeIgniter).
 - **Item-Agnostic / Polymorphic**: Supports physical products, digital items, hotel room bookings, car rentals, service appointments, or event tickets without hardcoded database coupling.
 - **Decimal Quantities**: Supports fractional or decimal quantities (e.g. `2.5` hours, `3` nights, `1.5` kg).
 - **Multiple Storage Drivers**:
