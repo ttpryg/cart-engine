@@ -6,6 +6,7 @@ namespace Ttpryg\CartEngine\Storage;
 
 use PDO;
 use Ttpryg\CartEngine\Contracts\CartStorageInterface;
+use Ttpryg\CartEngine\Domain\ValueObject\Ulid;
 use Ttpryg\CartEngine\Entities\Cart;
 use Ttpryg\CartEngine\Entities\CartCondition;
 use Ttpryg\CartEngine\Entities\CartItem;
@@ -64,7 +65,8 @@ class PdoCartStorage implements CartStorageInterface
                 value: $row['value'],
                 target: $row['target'],
                 itemId: $row['item_id'],
-                attributes: is_array($attrs) ? $attrs : []
+                attributes: is_array($attrs) ? $attrs : [],
+                id: $row['id']
             );
 
             $conditions[$condition->getName()] = $condition;
@@ -126,20 +128,24 @@ class PdoCartStorage implements CartStorageInterface
             $stmtDeleteItems = $this->pdo->prepare($sqlDeleteItems);
             $stmtDeleteItems->execute(['cart_id' => $cart->getId()]);
 
-            $sqlInsertItem = "INSERT INTO {$this->itemsTable} (cart_id, item_type, item_id, name, unit_price, quantity, attributes, metadata) 
-                              VALUES (:cart_id, :item_type, :item_id, :name, :unit_price, :quantity, :attributes, :metadata)";
+            $sqlInsertItem = "INSERT INTO {$this->itemsTable} (id, cart_id, item_type, item_id, name, unit_price, quantity, attributes, metadata) 
+                              VALUES (:id, :cart_id, :item_type, :item_id, :name, :unit_price, :quantity, :attributes, :metadata)";
             $stmtInsertItem = $this->pdo->prepare($sqlInsertItem);
 
             foreach ($cart->getItems() as $item) {
+                if ($item->getId() === null) {
+                    $item->setId(Ulid::generate(CartItem::DEFAULT_ID_PREFIX));
+                }
                 $stmtInsertItem->execute([
-                    'cart_id' => $cart->getId(),
-                    'item_type' => $item->getItemType(),
-                    'item_id' => $item->getItemId(),
-                    'name' => $item->getName(),
-                    'unit_price' => $item->getUnitPrice(),
-                    'quantity' => $item->getQuantity(),
-                    'attributes' => json_encode($item->getAttributes()),
-                    'metadata' => json_encode($item->getMetadata()),
+                    'id'               => $item->getId(),
+                    'cart_id'          => $cart->getId(),
+                    'item_type'        => $item->getItemType(),
+                    'item_id'          => $item->getItemId(),
+                    'name'             => $item->getName(),
+                    'unit_price'       => $item->getUnitPrice(),
+                    'quantity'         => $item->getQuantity(),
+                    'attributes'       => json_encode($item->getAttributes()),
+                    'metadata'         => json_encode($item->getMetadata()),
                 ]);
             }
 
@@ -148,18 +154,22 @@ class PdoCartStorage implements CartStorageInterface
             $stmtDeleteConds = $this->pdo->prepare($sqlDeleteConds);
             $stmtDeleteConds->execute(['cart_id' => $cart->getId()]);
 
-            $sqlInsertCond = "INSERT INTO {$this->conditionsTable} (cart_id, name, type, target, item_id, value, attributes) 
-                              VALUES (:cart_id, :name, :type, :target, :item_id, :value, :attributes)";
+            $sqlInsertCond = "INSERT INTO {$this->conditionsTable} (id, cart_id, name, type, target, item_id, value, attributes) 
+                              VALUES (:id, :cart_id, :name, :type, :target, :item_id, :value, :attributes)";
             $stmtInsertCond = $this->pdo->prepare($sqlInsertCond);
 
             foreach ($cart->getConditions() as $condition) {
+                if ($condition->getId() === null) {
+                    $condition->setId(Ulid::generate(CartCondition::DEFAULT_ID_PREFIX));
+                }
                 $stmtInsertCond->execute([
-                    'cart_id' => $cart->getId(),
-                    'name' => $condition->getName(),
-                    'type' => $condition->getType(),
-                    'target' => $condition->getTarget(),
-                    'item_id' => $condition->getItemId(),
-                    'value' => $condition->getValue(),
+                    'id'         => $condition->getId(),
+                    'cart_id'    => $cart->getId(),
+                    'name'       => $condition->getName(),
+                    'type'       => $condition->getType(),
+                    'target'     => $condition->getTarget(),
+                    'item_id'    => $condition->getItemId(),
+                    'value'      => $condition->getValue(),
                     'attributes' => json_encode($condition->getAttributes()),
                 ]);
             }
