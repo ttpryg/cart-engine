@@ -18,7 +18,7 @@ class CartCondition implements ConditionInterface
 
     private readonly ConditionValue $conditionValue;
 
-    private int|string|null $id;
+    private int|string $id;
 
     public function __construct(
         private readonly string $name,
@@ -35,7 +35,7 @@ class CartCondition implements ConditionInterface
         $this->conditionValue = new ConditionValue($value);
     }
 
-    public function getId(): int|string|null
+    public function getId(): int|string
     {
         return $this->id;
     }
