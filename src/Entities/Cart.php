@@ -17,6 +17,7 @@ class Cart implements CartInterface
     public const STATUS_ABANDONED = 'abandoned';
 
     public const DEFAULT_ID_PREFIX = 'crt_';
+
     private readonly string $id;
 
     public function __construct(

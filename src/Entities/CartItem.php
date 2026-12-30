@@ -24,9 +24,7 @@ class CartItem implements CartItemInterface
         private readonly array $metadata = [],
         private int|string|null $id = null
     ) {
-        if ($id === null) {
-            $id = Ulid::generate(self::DEFAULT_ID_PREFIX);
-        }
+        $id ??= Ulid::generate(self::DEFAULT_ID_PREFIX);
         $this->id = $id;
         $this->key = CartItemKey::generate($this->itemType, $this->itemId, $this->attributes);
     }

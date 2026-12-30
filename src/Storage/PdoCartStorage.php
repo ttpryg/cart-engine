@@ -137,15 +137,15 @@ class PdoCartStorage implements CartStorageInterface
                     $item->setId(Ulid::generate(CartItem::DEFAULT_ID_PREFIX));
                 }
                 $stmtInsertItem->execute([
-                    'id'               => $item->getId(),
-                    'cart_id'          => $cart->getId(),
-                    'item_type'        => $item->getItemType(),
-                    'item_id'          => $item->getItemId(),
-                    'name'             => $item->getName(),
-                    'unit_price'       => $item->getUnitPrice(),
-                    'quantity'         => $item->getQuantity(),
-                    'attributes'       => json_encode($item->getAttributes()),
-                    'metadata'         => json_encode($item->getMetadata()),
+                    'id' => $item->getId(),
+                    'cart_id' => $cart->getId(),
+                    'item_type' => $item->getItemType(),
+                    'item_id' => $item->getItemId(),
+                    'name' => $item->getName(),
+                    'unit_price' => $item->getUnitPrice(),
+                    'quantity' => $item->getQuantity(),
+                    'attributes' => json_encode($item->getAttributes()),
+                    'metadata' => json_encode($item->getMetadata()),
                 ]);
             }
 
@@ -163,13 +163,13 @@ class PdoCartStorage implements CartStorageInterface
                     $condition->setId(Ulid::generate(CartCondition::DEFAULT_ID_PREFIX));
                 }
                 $stmtInsertCond->execute([
-                    'id'         => $condition->getId(),
-                    'cart_id'    => $cart->getId(),
-                    'name'       => $condition->getName(),
-                    'type'       => $condition->getType(),
-                    'target'     => $condition->getTarget(),
-                    'item_id'    => $condition->getItemId(),
-                    'value'      => $condition->getValue(),
+                    'id' => $condition->getId(),
+                    'cart_id' => $cart->getId(),
+                    'name' => $condition->getName(),
+                    'type' => $condition->getType(),
+                    'target' => $condition->getTarget(),
+                    'item_id' => $condition->getItemId(),
+                    'value' => $condition->getValue(),
                     'attributes' => json_encode($condition->getAttributes()),
                 ]);
             }
