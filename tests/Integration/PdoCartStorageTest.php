@@ -22,10 +22,10 @@ class PdoCartStorageTest extends TestCase
         $this->pdo = new PDO('sqlite::memory:');
         $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-        // Create SQLite Tables
+        // Create SQLite Tables (ULID‑compatible schema)
         $this->pdo->exec("
             CREATE TABLE carts (
-                id VARCHAR(64) PRIMARY KEY,
+                id VARCHAR(30) PRIMARY KEY,
                 user_id INT NULL,
                 status VARCHAR(20) DEFAULT 'active',
                 currency VARCHAR(3) DEFAULT 'IDR',
@@ -35,8 +35,8 @@ class PdoCartStorageTest extends TestCase
             );
 
             CREATE TABLE cart_items (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                cart_id VARCHAR(64) NOT NULL,
+                id VARCHAR(30) PRIMARY KEY,
+                cart_id VARCHAR(30) NOT NULL,
                 item_type VARCHAR(50) NOT NULL,
                 item_id VARCHAR(100) NOT NULL,
                 name VARCHAR(255) NOT NULL,
@@ -49,8 +49,8 @@ class PdoCartStorageTest extends TestCase
             );
 
             CREATE TABLE cart_conditions (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                cart_id VARCHAR(64) NOT NULL,
+                id VARCHAR(30) PRIMARY KEY,
+                cart_id VARCHAR(30) NOT NULL,
                 name VARCHAR(100) NOT NULL,
                 type VARCHAR(30) NOT NULL,
                 target VARCHAR(20) DEFAULT 'cart',

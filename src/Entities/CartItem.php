@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace Ttpryg\CartEngine\Entities;
 
 use Ttpryg\CartEngine\Contracts\CartItemInterface;
+use Ttpryg\CartEngine\Domain\ValueObject\Ulid;
 use Ttpryg\CartEngine\ValueObjects\CartItemKey;
 
 class CartItem implements CartItemInterface
 {
+    public const DEFAULT_ID_PREFIX = 'cti_';
+
     private readonly string $key;
 
     public function __construct(
@@ -21,6 +24,8 @@ class CartItem implements CartItemInterface
         private readonly array $metadata = [],
         private int|string|null $id = null
     ) {
+        $id ??= Ulid::generate(self::DEFAULT_ID_PREFIX);
+        $this->id = $id;
         $this->key = CartItemKey::generate($this->itemType, $this->itemId, $this->attributes);
     }
 

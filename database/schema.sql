@@ -2,7 +2,7 @@
 -- Standard MySQL / MariaDB DDL
 
 CREATE TABLE IF NOT EXISTS carts (
-    id VARCHAR(64) PRIMARY KEY COMMENT 'UUID atau Session ID atau user_id',
+    id VARCHAR(30) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY COMMENT 'ULID atau Session ID atau user_id',
     user_id BIGINT UNSIGNED NULL COMMENT 'ID User jika sudah login',
     status ENUM('active', 'completed', 'abandoned') NOT NULL DEFAULT 'active',
     currency VARCHAR(3) NOT NULL DEFAULT 'IDR',
@@ -14,8 +14,8 @@ CREATE TABLE IF NOT EXISTS carts (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS cart_items (
-    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    cart_id VARCHAR(64) NOT NULL,
+    id VARCHAR(30) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+    cart_id VARCHAR(30) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     item_type VARCHAR(50) NOT NULL COMMENT 'product, booking, service, ticket, dll',
     item_id VARCHAR(100) NOT NULL COMMENT 'ID item dari sistem asal',
     name VARCHAR(255) NOT NULL COMMENT 'Snapshot nama item saat dimasukkan ke keranjang',
@@ -30,8 +30,8 @@ CREATE TABLE IF NOT EXISTS cart_items (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS cart_conditions (
-    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    cart_id VARCHAR(64) NOT NULL,
+    id VARCHAR(30) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+    cart_id VARCHAR(30) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     name VARCHAR(100) NOT NULL COMMENT 'Kupon, PPN 11%, Biaya Layanan',
     type VARCHAR(30) NOT NULL COMMENT 'discount, tax, fee, shipping',
     target ENUM('cart', 'item') NOT NULL DEFAULT 'cart',

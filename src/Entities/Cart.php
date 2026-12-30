@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Ttpryg\CartEngine\Entities;
 
 use Ttpryg\CartEngine\Contracts\CartInterface;
+use Ttpryg\CartEngine\Domain\ValueObject\Ulid;
 use Ttpryg\CartEngine\ValueObjects\CartTotals;
 
 class Cart implements CartInterface
@@ -15,8 +16,20 @@ class Cart implements CartInterface
 
     public const STATUS_ABANDONED = 'abandoned';
 
-    public function __construct(private readonly string $id, private int|string|null $userId = null, private array $items = [], private array $conditions = [], private readonly string $currency = 'IDR', private readonly array $metadata = [], private string $status = self::STATUS_ACTIVE)
-    {
+    public const DEFAULT_ID_PREFIX = 'crt_';
+
+    private readonly string $id;
+
+    public function __construct(
+        ?string $id = null,
+        private int|string|null $userId = null,
+        private array $items = [],
+        private array $conditions = [],
+        private readonly string $currency = 'IDR',
+        private readonly array $metadata = [],
+        private string $status = self::STATUS_ACTIVE
+    ) {
+        $this->id = $id ?? Ulid::generate(self::DEFAULT_ID_PREFIX);
         $this->assertValidStatus($status);
     }
 
