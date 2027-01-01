@@ -12,7 +12,13 @@ class DatabaseMigrator
 
     public function migrate(): void
     {
-        $path = $this->schemaPath ?? __DIR__.'/../../database/schema.sql';
+        if ($this->schemaPath !== null) {
+            $path = $this->schemaPath;
+        } else {
+            $driver = (string) $this->pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
+            $schemaFile = $driver === 'sqlite' ? 'schema.sqlite.sql' : 'schema.sql';
+            $path = __DIR__.'/../../database/'.$schemaFile;
+        }
         if (! is_file($path) || ! is_readable($path)) {
             throw new \RuntimeException("Unable to load cart-engine schema file: {$path}");
         }
